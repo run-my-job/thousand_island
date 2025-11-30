@@ -5,7 +5,7 @@ on:
         required: true
 jobs:
   rerun:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: rerun ${{ inputs.run_id }}
         env:

@@ -1,10 +1,6 @@
 name: Elixir CI
 
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-  workflow_dispatch:
+on: push
 
 jobs:
   test:
@@ -14,7 +10,7 @@ jobs:
   re-run:
     needs: [test, lint]
     if: failure() && fromJSON(github.run_attempt) < 3
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - env:
           GH_REPO: ${{ github.repository }}
